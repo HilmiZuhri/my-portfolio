@@ -4,6 +4,8 @@ import image1 from "../assets/image1.png";
 import intern from "../assets/intern.png";
 import skripsi from "../assets/skripsi.png";
 import gemma from "../assets/gemma.png";
+import snippet from "../assets/snippet.png";
+import freelancer from "../assets/freelancer-toolkit.png";
 import { Project, SkillGroup, ExperienceItem, Testimonial } from './types';
 
 export const PERSONAL_INFO = {
@@ -46,50 +48,88 @@ export const PROJECTS: Project[] = [
     techStack: ['Python', 'JavaScript', 'CSS', 'FastText', 'Scikit-learn', 'Flask', 'PHP', 'HTML', 'JSON']
   },
   {
-    id: 'gemma-chat',
-    title: 'Gemma Chat',
-    shortDescription: 'An AI-powered chat application that integrates Google Gemma 3 1B with a custom FastAPI backend and a React-based user interface.',
-    detailedDescription: 'Developed an AI chat application powered by Google Gemma 3 1B, running on Google Colab with GPU acceleration. The application connects a React and TypeScript frontend to a custom FastAPI REST API through Ngrok, enabling users to interact with the language model through a conversational interface. It also supports multi-turn conversations, configurable response length, and real-time response handling.',
-    tags: ['AI', 'Large Language Models', 'API Integration', 'Web Development'],
-    role: 'AI & Full Stack Developer',
-    duration: 'Ongoing',
-    category: 'tool',
-    imageType: 'code-builder',
-    image: gemma,
-    githubUrl: 'https://github.com/HilmiZuhri/gemma-chat-ui',
-    liveUrl: 'https://gemma-chat-ui.vercel.app/',
-    features: [
-    'AI-powered conversations using Google Gemma 3 1B Instruction-Tuned.',
-  'GPU-accelerated model inference using Google Colab and NVIDIA Tesla T4.',
-  'Custom FastAPI REST API for handling chat requests and model responses.',
-  'Multi-turn conversations with contextual chat history.',
-  'React and TypeScript-based chat interface with a responsive dark theme.',
-  'Real-time response handling with loading indicators and error management.',
-  'Ngrok integration for exposing the Colab API through a temporary public URL.'
-  ],
-    techStack: ['Python', 'React', 'TypeScript', 'Vite', 'FastAPI', 'PyTorch', 'Hugging Face Transformers', 'Google Colab', 'Ngrok', 'CSS']
-  },
-  {
-    id: 'TaskFlow',
-    title: 'TaskFlow',
-    shortDescription: 'A to-do list app designed to help you capture, organize, prioritize, and track your daily tasks and deadlines so you can manage your work and personal life more efficiently',
-    detailedDescription: 'TaskFlow is a responsive task management application built to help users organize daily tasks, manage priorities, and track deadlines. Developed as a standalone frontend project, it features multiple task views, interactive task controls, and local data persistence for a streamlined task management experience.',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'localstorage persistence', 'Motion/framer Motion'],
-    role: 'Solo Project',
-    duration: '2 Weeks (Current Iteration)',
+    id: 'freelancer-crm',
+    title: 'Freelancer CRM',
+    shortDescription:
+      'An all-in-one multi-user SaaS CRM platform for freelancers to manage clients, track projects and tasks, issue itemized invoices, and monitor revenue analytics.',
+    detailedDescription:
+      'Freelancer CRM is a full-stack, multi-tenant SaaS web application built with Next.js 16 App Router and PostgreSQL (Neon). Designed for solo freelancers and independent studios, it centralizes client records, project deliverables, task prioritization, dynamic itemized invoicing with PDF export, and real-time financial analytics—secured with Auth.js v5, Zod validation, and strict user-scoped authorization.',
+    tags: [
+      'Next.js',
+      'TypeScript',
+      'PostgreSQL',
+      'Prisma',
+      'Auth.js',
+      'Tailwind CSS',
+    ],
+    role: 'Solo Full-Stack Developer',
+    duration: '3 Weeks (12 Phases)',
     category: 'web-app',
     imageType: 'analytics',
-    image: image1,
-    githubUrl: 'https://github.com/HilmiZuhri/Advanced-Todolist-App-v2',
-    liveUrl: 'https://advanced-todolist-app-v2.vercel.app/',
+    image: freelancer,
+    githubUrl: 'https://github.com/HilmiZuhri/Freelancer-CRM',
+    liveUrl: 'https://freelancer-crm-peach.vercel.app/',
     features: [
-      'Adaptive User Interface & Aesthetic Design: responsive layouts, dark/light mode toggle, and smooth animations.',
-      'Interactive Workspace Views: dual layout system with List View and Board View for task management.',
-      'Task Reminders & Notification Engine: automatic deadline alerts and real-time status updates.',
-      'Fully-Featured Task Creation & Editing: add, edit, delete, and prioritize tasks with intuitive drag-and-drop functionality.',
-      'Advanced Search & Filter System: search tasks by keywords, filter by status, priority, or due date, and save custom views for quick access.'
+      'Multi-Tenant Authentication & Security: Registration, login, and JWT session management via Auth.js v5 with bcryptjs password hashing, Next.js proxy route protection, and strict userId authorization to prevent IDOR.',
+      'Real-Time Analytics Dashboard: Live PostgreSQL KPI aggregations (revenue, unpaid invoices, active/completed projects, clients), interactive 6-month Recharts revenue bar chart, upcoming deadlines, and activity feed.',
+      'Client, Project & Task Management: Full PostgreSQL CRUD with URL-driven debounced search, multi-filtering, server-side pagination, detail pages, and automatic project progress calculated dynamically from completed tasks.',
+      'Itemized Invoicing & PDF Export: Dynamic invoice builder powered by React Hook Form (useFieldArray), per-user auto-numbering (INV-YYYY-NNN), server-side subtotal/tax/total recalculation, payment tracking, and print-ready A4 PDF export.',
+      'Global Search, Activity Log & Settings: Authenticated /api/search endpoint for instant cross-entity lookup, complete audit trail timeline, persisted Light/Dark mode theme, studio invoice branding, and password management.'
     ],
-    techStack: ['React 19', 'TypeScript', 'Tailwind CSS 4', ':ucide React', 'Framer Motion', 'Local Storage']
+    techStack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'shadcn/ui',
+      'PostgreSQL (Neon)',
+      'Prisma ORM',
+      'Auth.js v5',
+      'React Hook Form',
+      'Zod',
+      'Recharts',
+      'Lucide React'
+    ]
+  },
+  {
+    id: 'SnippetStudio',
+    title: 'Snippet Studio',
+    shortDescription:
+      'A lightweight, local-first code snippet studio with live UI/UX preview, image attachments, design comparison, and direct project file-system persistence.',
+    detailedDescription:
+      'Snippet Studio is a local-first developer tool and UI/UX playground built to write, preview, and organize HTML, CSS, and JavaScript snippets. Unlike traditional web editors that rely on browser localStorage, it persists code as structured JSON and stores reference images directly inside the project directory via a lightweight Node.js backend, making snippet libraries portable and Git-friendly.',
+    tags: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Hono',
+      'CodeMirror 6',
+      'File System Persistence',
+    ],
+    role: 'Solo Project',
+    duration: '1 Week', // Sesuaikan dengan lama pengerjaanmu
+    category: 'web-app',
+    imageType: 'analytics', // Sesuaikan jika portofoliomu punya tipe lain (misal 'code' / 'dashboard')
+    image: snippet, // Ganti dengan import screenshot Snippet Studio
+    githubUrl: 'https://github.com/HilmiZuhri/Snippet-studio', // Sesuaikan dengan nama repo GitHub-mu
+    liveUrl: 'https://snippet-studio-seven.vercel.app/', // Kosongkan atau hapus jika tidak di-deploy (karena app ini berjalan lokal untuk akses file system)
+    features: [
+      'File-System Vault Persistence: saves snippets directly inside the project folder as structured JSON and local image assets instead of browser localStorage.',
+      'Live Sandboxed Preview & Responsive Testing: real-time HTML, CSS, and JS rendering with debounced updates, Tailwind CSS CDN toggle, and Desktop/Tablet/Mobile viewports.',
+      'Image Attachments & Global Clipboard Paste: attach design screenshots via drag-and-drop or Ctrl+V paste, complete with lightbox zoom and automatic ./assets/ path resolution.',
+      'Side-by-Side Design Compare Mode: view live coded components alongside reference UI images for accurate UI/UX slicing.',
+      'Developer Experience Utilities: built-in console log/error viewer, tag filtering, resizable split panes, and one-click standalone .html export.',
+    ],
+    techStack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS 4',
+      'CodeMirror 6',
+      'Hono',
+      'Node.js (fs)',
+      'Lucide React',
+    ],
   },
   {
     id: 'zakiah-shop',
@@ -112,6 +152,30 @@ export const PROJECTS: Project[] = [
       'Reporting & Analytics: generate sales reports, track revenue, and analyze business performance with visual charts and graphs.'
     ],
     techStack: ['React 19', 'Tailwind CSS v4', 'shadcn/ui', 'TypeScript']
+  },
+  {
+    id: 'gemma-chat',
+    title: 'Gemma Chat',
+    shortDescription: 'An AI-powered chat application that integrates Google Gemma 3 1B with a custom FastAPI backend and a React-based user interface.',
+    detailedDescription: 'Developed an AI chat application powered by Google Gemma 3 1B, running on Google Colab with GPU acceleration. The application connects a React and TypeScript frontend to a custom FastAPI REST API through Ngrok, enabling users to interact with the language model through a conversational interface. It also supports multi-turn conversations, configurable response length, and real-time response handling.',
+    tags: ['AI', 'Large Language Models', 'API Integration', 'Web Development'],
+    role: 'AI & Full Stack Developer',
+    duration: 'Ongoing',
+    category: 'tool',
+    imageType: 'code-builder',
+    image: gemma,
+    githubUrl: 'https://github.com/HilmiZuhri/gemma-chat-ui',
+    liveUrl: 'https://gemma-chat-ui.vercel.app/',
+    features: [
+    'AI-powered conversations using Google Gemma 3 1B Instruction-Tuned.',
+  'GPU-accelerated model inference using Google Colab and NVIDIA Tesla T4.',
+  'Custom FastAPI REST API for handling chat requests and model responses.',
+  'Multi-turn conversations with contextual chat history.',
+  'React and TypeScript-based chat interface with a responsive dark theme.',
+  'Real-time response handling with loading indicators and error management.',
+  'Ngrok integration for exposing the Colab API through a temporary public URL.'
+  ],
+    techStack: ['Python', 'React', 'TypeScript', 'Vite', 'FastAPI', 'PyTorch', 'Hugging Face Transformers', 'Google Colab', 'Ngrok', 'CSS']
   },
   {
     id: 'profile-website',
